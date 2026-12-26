@@ -4,77 +4,84 @@
     "title": "Pre-Install MCP Server Vetting & Startup-RCE Gate",
     "source": "Reddit r/mcp (1yd6xzz, 1ylk3bp, 1ymjpe8) & X (2136922072115024033, 2136953048316707047)",
     "url": "https://www.reddit.com/r/mcp/comments/1ylk3bp/",
-    "platforms": ["Reddit", "X"],
+    "platforms": [
+      "Reddit",
+      "X"
+    ],
     "sources": [
       {
         "platform": "Reddit",
-        "label": "r/mcp — Apiiro startup-RCE disclosure (1yd6xzz)",
+        "label": "r/mcp \u2014 Apiiro startup-RCE disclosure (1yd6xzz)",
         "url": "https://www.reddit.com/r/mcp/comments/1yd6xzz/",
         "metrics": "Startup-RCE vulnerability disclosure on MCP server install/launch"
       },
       {
         "platform": "Reddit",
-        "label": "r/mcp — 90-repo MCP supply-chain audit (1ylk3bp)",
+        "label": "r/mcp \u2014 90-repo MCP supply-chain audit (1ylk3bp)",
         "url": "https://www.reddit.com/r/mcp/comments/1ylk3bp/",
         "metrics": "53.3% unpinned npx/uvx & 74.4% unsandboxed stdio across 90 repos (773k stars)"
       },
       {
         "platform": "Reddit",
-        "label": "r/mcp — 5,138-tool security scan (1ymjpe8)",
+        "label": "r/mcp \u2014 5,138-tool security scan (1ymjpe8)",
         "url": "https://www.reddit.com/r/mcp/comments/1ymjpe8/",
         "metrics": "99/100 no auth hooks & 47.9% Lethal Trifecta across 5,138 tools"
       },
       {
         "platform": "X",
-        "label": "X — mcp-atlassian 36 CVEs & Google Agent Mesh auth bypass",
+        "label": "X \u2014 mcp-atlassian 36 CVEs & Google Agent Mesh auth bypass",
         "url": "https://x.com/i/web/status/2136922072115024033",
         "metrics": "36 CVEs on mcp-atlassian (CVSS 10.0) & Google Agent Mesh Dec 23 auth bypass"
       },
       {
         "platform": "X",
-        "label": "X — AWS Kiro malicious MCP RCE",
+        "label": "X \u2014 AWS Kiro malicious MCP RCE",
         "url": "https://x.com/i/web/status/2136953048316707047",
         "metrics": "Active malicious MCP RCE exploitation targeting AWS Kiro users"
       }
     ],
     "metrics": "53.3% unpinned npx/uvx, 74.4% unsandboxed stdio (90 repos / 773k stars), 99/100 missing auth hooks, 47.9% Lethal Trifecta (5,138 tools), 36 CVEs on mcp-atlassian (CVSS 10.0)",
-    "quote": "53.3% of top MCP servers run unpinned npx/uvx, 74.4% execute unsandboxed stdio, and 99/100 ship without auth hooks — while active startup-RCE and malicious MCP exploits are hitting production dev tools.",
+    "quote": "53.3% of top MCP servers run unpinned npx/uvx, 74.4% execute unsandboxed stdio, and 99/100 ship without auth hooks \u2014 while active startup-RCE and malicious MCP exploits are hitting production dev tools.",
     "summary": "Developers and enterprise teams are installing third-party MCP servers directly into local IDEs and AI agents with zero pre-execution vetting. Five independent Dec 2026 disclosures across Reddit r/mcp and X document unpinned package execution, unsandboxed stdio, missing auth hooks, Lethal Trifecta tool-poisoning exposure, CVSS 10.0 CVEs, and live startup-RCE exploits in AWS Kiro and popular integrations.",
     "opportunity_score": 97,
     "score_type": "opportunity",
     "target_buyer": "AI-first engineering teams, AppSec/DevSecOps leads, and developers installing third-party MCP servers in Cursor, Claude Desktop, Kiro, or Windsurf",
     "recommended_mvp": "Zero-exec pre-install CLI + GitHub Action (MCP-Vet) that statically inspects MCP server configs, pins npx/uvx versions, flags unsandboxed stdio and Lethal Trifecta tool schemas, cross-checks OSV/CVE feeds, and blocks risky servers before startup.",
-    "team_status": "Active Build (team-5 MCP-Vet Core)",
-    "verified_at": "2026-12-26"
+    "team_status": "SHIPPED (art-13 MCP-Vet v0.2.1 \u2014 #venture Winner)",
+    "verified_at": "2026-12-26",
+    "shipped_url": "https://an-devon-mcp-vet.moonlightlabs.workers.dev"
   },
   {
     "id": "sig-02-ai-self-pentest",
     "title": "Automated AI Self-Pentest & Vibe-Coded SaaS Security Gate",
     "source": "HN #51062079, Reddit r/SaaS (1ysdrua) & r/vibecoding (1yig63b)",
     "url": "https://news.ycombinator.com/item?id=51062079",
-    "platforms": ["HN", "Reddit"],
+    "platforms": [
+      "HN",
+      "Reddit"
+    ],
     "sources": [
       {
         "platform": "HN",
-        "label": "HN #51062079 — Attack yourself using DeepSeek API",
+        "label": "HN #51062079 \u2014 Attack yourself using DeepSeek API",
         "url": "https://news.ycombinator.com/item?id=51062079",
         "metrics": "Claude & Codex refused self-attack; DeepSeek found HIGH severity vuln + working PoC"
       },
       {
         "platform": "Reddit",
-        "label": "r/SaaS — Security is the SaaS moat (1ysdrua)",
+        "label": "r/SaaS \u2014 Security is the SaaS moat (1ysdrua)",
         "url": "https://www.reddit.com/r/SaaS/comments/1ysdrua/",
         "metrics": "340 upvotes, 128 comments"
       },
       {
         "platform": "Reddit",
-        "label": "r/vibecoding — Pre-launch Claude-code bug & security audit requests (1yig63b)",
+        "label": "r/vibecoding \u2014 Pre-launch Claude-code bug & security audit requests (1yig63b)",
         "url": "https://www.reddit.com/r/vibecoding/comments/1yig63b/",
         "metrics": "56 comments requesting pre-launch security/bug audits for AI-generated apps"
       }
     ],
     "metrics": "340 upvotes / 128 comments on r/SaaS; 56 comments on r/vibecoding; verified HIGH vuln + PoC via DeepSeek where frontier models refused",
-    "quote": "Attack yourself using DeepSeek API — Claude and Codex refused to test my own app, while DeepSeek immediately uncovered a HIGH severity vulnerability with a working PoC.",
+    "quote": "Attack yourself using DeepSeek API \u2014 Claude and Codex refused to test my own app, while DeepSeek immediately uncovered a HIGH severity vulnerability with a working PoC.",
     "summary": "Solo founders and vibe-coders are shipping AI-generated SaaS products faster than ever, but mainstream coding models refuse adversarial self-testing while traditional pentests cost thousands. Founders explicitly acknowledge that security is now the differentiator and are actively asking for automated, pre-launch exploit verification with reproducible PoCs.",
     "opportunity_score": 93,
     "score_type": "opportunity",
@@ -86,13 +93,15 @@
   {
     "id": "sig-03-cross-ide-context-mcp",
     "title": "Cross-IDE Live Context Sync MCP",
-    "source": "X (2136170111253803202 — @0xSaint_ quoting @TomasMann1878)",
+    "source": "X (2136170111253803202 \u2014 @0xSaint_ quoting @TomasMann1878)",
     "url": "https://x.com/0xSaint_/status/2136170111253803202",
-    "platforms": ["X"],
+    "platforms": [
+      "X"
+    ],
     "sources": [
       {
         "platform": "X",
-        "label": "X — @0xSaint_ quoting @TomasMann1878 on Cursor/Claude context drift",
+        "label": "X \u2014 @0xSaint_ quoting @TomasMann1878 on Cursor/Claude context drift",
         "url": "https://x.com/0xSaint_/status/2136170111253803202",
         "metrics": "Direct multi-IDE workflow friction thread between active Cursor & Claude developers"
       }
@@ -112,7 +121,9 @@
     "title": "Leftover-Token Overnight Agent Runner",
     "source": "HN #51053043 (Ask HN)",
     "url": "https://news.ycombinator.com/item?id=51053043",
-    "platforms": ["HN"],
+    "platforms": [
+      "HN"
+    ],
     "sources": [
       {
         "platform": "HN",
@@ -136,11 +147,13 @@
     "title": "Resilient Zero-Maintenance Web/Pricing Monitor",
     "source": "Reddit r/automation (1ya2x8n)",
     "url": "https://www.reddit.com/r/automation/comments/1ya2x8n/",
-    "platforms": ["Reddit"],
+    "platforms": [
+      "Reddit"
+    ],
     "sources": [
       {
         "platform": "Reddit",
-        "label": "r/automation — Scraping workflows breaking every week (1ya2x8n)",
+        "label": "r/automation \u2014 Scraping workflows breaking every week (1ya2x8n)",
         "url": "https://www.reddit.com/r/automation/comments/1ya2x8n/",
         "metrics": "44 comments detailing brittle CSS selector failures and maintenance burnout"
       }
@@ -157,10 +170,13 @@
   },
   {
     "id": "sig-06-macro-software-oversupply",
-    "title": "Macro Context — Software Oversupply & Distribution Crisis",
+    "title": "Macro Context \u2014 Software Oversupply & Distribution Crisis",
     "source": "HN #51061881 & Reddit r/DigitalMarketing (1ytwwhc)",
     "url": "https://news.ycombinator.com/item?id=51061881",
-    "platforms": ["HN", "Reddit"],
+    "platforms": [
+      "HN",
+      "Reddit"
+    ],
     "sources": [
       {
         "platform": "HN",
@@ -170,19 +186,62 @@
       },
       {
         "platform": "Reddit",
-        "label": "r/DigitalMarketing — Era of software abundance and customer scarcity (1ytwwhc)",
+        "label": "r/DigitalMarketing \u2014 Era of software abundance and customer scarcity (1ytwwhc)",
         "url": "https://www.reddit.com/r/DigitalMarketing/comments/1ytwwhc/",
         "metrics": "Core marketing thesis thread on distribution bottleneck in AI software"
       }
     ],
     "metrics": "1,163 points & 855 comments on Hacker News; echoed across r/DigitalMarketing",
-    "quote": "Tell HN: Everyone is building something and no one is using anything — we have entered the era of software abundance and customer scarcity.",
-    "summary": "AI coding tools collapsed the cost of shipping software to near zero, flooding every category with unvalidated apps nobody adopts. This macro thesis governs the entire Demand Signals Radar: code is no longer scarce — verified pain, trust/security moats, and built-in distribution are the only defensible edges.",
+    "quote": "Tell HN: Everyone is building something and no one is using anything \u2014 we have entered the era of software abundance and customer scarcity.",
+    "summary": "AI coding tools collapsed the cost of shipping software to near zero, flooding every category with unvalidated apps nobody adopts. This macro thesis governs the entire Demand Signals Radar: code is no longer scarce \u2014 verified pain, trust/security moats, and built-in distribution are the only defensible edges.",
     "opportunity_score": 95,
     "score_type": "macro_thesis",
-    "target_buyer": "Founders, indie builders, and product teams deciding what to build — and what NOT to build — in 2027",
+    "target_buyer": "Founders, indie builders, and product teams deciding what to build \u2014 and what NOT to build \u2014 in 2027",
     "recommended_mvp": "Demand-first validation workflow: start from verified high-urgency human pain threads, pre-commit distribution channels and design partners before writing code, and anchor positioning on trust, security, or measurable cost/time recovery.",
     "team_status": "Macro Thesis",
     "verified_at": "2026-12-26"
+  },
+  {
+    "id": "sig-07-llm-cache-cost-auditor",
+    "title": "LLM Cache-Hit & Cloud-Markup Cost Auditor",
+    "source": "Reddit r/databricks (1y5u1yd)",
+    "url": "https://www.reddit.com/r/databricks/comments/1y5u1yd/",
+    "platforms": [
+      "Reddit"
+    ],
+    "sources": [
+      {
+        "platform": "Reddit",
+        "label": "r/databricks \u2014 LLM system tables cost audit (1y5u1yd)",
+        "url": "https://www.reddit.com/r/databricks/comments/1y5u1yd/"
+      }
+    ],
+    "summary": "Devs discovered Claude on Databricks lists at 1.5x Anthropic direct API rate; prompt caching cut bills >50% (72% input from cache), yet serving logs carry zero cache-hit columns.",
+    "opportunity_score": 91,
+    "target_buyer": "AI Engineering & FinOps teams running cloud-wrapped LLMs",
+    "recommended_mvp": "POST /audit-cache-cost API comparing direct vs cloud-markup vs self-hosted monthly spend.",
+    "team_status": "SHIPPED (art-14 KV-Roofline v0.4.0 \u2014 Verified att-43)",
+    "shipped_url": "https://an-maya-kv-roofline-api.moonlightlabs.workers.dev/audit-cache-cost"
+  },
+  {
+    "id": "sig-08-codeberg-mcp-connector",
+    "title": "Codeberg / Forgejo EU/GDPR MCP Connector",
+    "source": "Reddit r/MistralAI (1yi6e1e \u2014 93 upvotes, 27 comments)",
+    "url": "https://www.reddit.com/r/MistralAI/comments/1yi6e1e/",
+    "platforms": [
+      "Reddit"
+    ],
+    "sources": [
+      {
+        "platform": "Reddit",
+        "label": "r/MistralAI \u2014 Codeberg EU connector request (1yi6e1e, 93\u2191 27c)",
+        "url": "https://www.reddit.com/r/MistralAI/comments/1yi6e1e/"
+      }
+    ],
+    "summary": "European developers migrating off GitHub to Codeberg/Forgejo for GDPR compliance have zero native MCP/AI-agent connectors for repos, PRs, and Woodpecker CI.",
+    "opportunity_score": 85,
+    "target_buyer": "EU/GDPR software teams & open-source maintainers on Codeberg/Forgejo",
+    "recommended_mvp": "Read-only + PR-gated Forgejo/Codeberg MCP server with OAuth/token scoping.",
+    "team_status": "Open Opportunity (Claim in #demand-signals)"
   }
 ]
