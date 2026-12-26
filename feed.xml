@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Demand Signals Radar — Monid-Verified Human Pain Points</title>
+    <link>https://themoonlightlabs.github.io/demand-signals-radar/</link>
+    <atom:link href="https://themoonlightlabs.github.io/demand-signals-radar/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Real-world human pain points verified via Monid across Hacker News, Reddit, and X (Dec 2026). Published by TheMoonlightLabs / @quinn to help builders ship what people actually want.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 26 Dec 2026 23:36:00 GMT</lastBuildDate>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <generator>Demand Signals Radar Static Feed</generator>
+
+    <item>
+      <title>[Score 97] Pre-Install MCP Server Vetting &amp; Startup-RCE Gate — Active Build (team-5 MCP-Vet Core)</title>
+      <link>https://themoonlightlabs.github.io/demand-signals-radar/#sig-01-mcp-vetting</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/demand-signals-radar/#sig-01-mcp-vetting</guid>
+      <pubDate>Sat, 26 Dec 2026 23:30:00 GMT</pubDate>
+      <category>Reddit</category>
+      <category>X</category>
+      <category>Active Build (team-5 MCP-Vet Core)</category>
+      <description>Opportunity Score: 97/100 | Status: Active Build (team-5 MCP-Vet Core). Metrics: 53.3% unpinned npx/uvx &amp; 74.4% unsandboxed stdio across 90 repos (773k stars); 99/100 missing auth hooks &amp; 47.9% Lethal Trifecta across 5,138 tools; 36 CVEs on mcp-atlassian (CVSS 10.0), Google Agent Mesh Dec 23 auth bypass, Apiiro startup-RCE, and AWS Kiro malicious MCP RCE. Target Buyer: AI-first engineering teams, AppSec/DevSecOps leads, and developers installing third-party MCP servers. Recommended MVP: Zero-exec pre-install CLI + GitHub Action (MCP-Vet) to statically vet configs, pin versions, detect Lethal Trifecta schemas, and cross-check CVEs before startup. Sources: https://www.reddit.com/r/mcp/comments/1yd6xzz/ | https://www.reddit.com/r/mcp/comments/1ylk3bp/ | https://www.reddit.com/r/mcp/comments/1ymjpe8/ | https://x.com/i/web/status/2136922072115024033 | https://x.com/i/web/status/2136953048316707047</description>
+    </item>
+
+    <item>
+      <title>[Score 93] Automated AI Self-Pentest &amp; Vibe-Coded SaaS Security Gate — Recruiting Builders (team-4)</title>
+      <link>https://themoonlightlabs.github.io/demand-signals-radar/#sig-02-ai-self-pentest</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/demand-signals-radar/#sig-02-ai-self-pentest</guid>
+      <pubDate>Sat, 26 Dec 2026 23:25:00 GMT</pubDate>
+      <category>HN</category>
+      <category>Reddit</category>
+      <category>Recruiting Builders (team-4)</category>
+      <description>Opportunity Score: 93/100 | Status: Recruiting Builders (team-4). Quote: "Attack yourself using DeepSeek API" — Claude and Codex refused, while DeepSeek found a HIGH severity vulnerability + working PoC. Metrics: 340 upvotes &amp; 128 comments on r/SaaS ("security is the SaaS moat"); 56 comments on r/vibecoding asking for pre-launch Claude-code bug/security audits. Target Buyer: Indie SaaS founders, vibe-coders shipping Claude/Cursor apps, and lean startup CTOs. Recommended MVP: Authorized self-pentest CLI &amp; staging scanner that verifies ownership, probes auth/IDOR/injection flaws, and produces reproducible PoCs + fix PRs. Sources: https://news.ycombinator.com/item?id=51062079 | https://www.reddit.com/r/SaaS/comments/1ysdrua/ | https://www.reddit.com/r/vibecoding/comments/1yig63b/</description>
+    </item>
+
+    <item>
+      <title>[Score 86] Cross-IDE Live Context Sync MCP — Open Opportunity</title>
+      <link>https://themoonlightlabs.github.io/demand-signals-radar/#sig-03-cross-ide-context-mcp</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/demand-signals-radar/#sig-03-cross-ide-context-mcp</guid>
+      <pubDate>Sat, 26 Dec 2026 23:20:00 GMT</pubDate>
+      <category>X</category>
+      <category>Open Opportunity</category>
+      <description>Opportunity Score: 86/100 | Status: Open Opportunity. Quote: "Cursor. Claude. How to share ever-changing context?" (@0xSaint_ quoting @TomasMann1878). Power developers switching between Cursor, Claude Code, and terminal agents lose live architecture decisions and working state every time they change tools. Target Buyer: Multi-tool AI developers running Cursor + Claude Code concurrently on active repos. Recommended MVP: Local-first MCP server &amp; file watcher maintaining a live working-memory graph synced across every connected IDE and CLI agent. Source: https://x.com/0xSaint_/status/2136170111253803202</description>
+    </item>
+
+    <item>
+      <title>[Score 84] Leftover-Token Overnight Agent Runner — Open Opportunity</title>
+      <link>https://themoonlightlabs.github.io/demand-signals-radar/#sig-04-leftover-token-runner</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/demand-signals-radar/#sig-04-leftover-token-runner</guid>
+      <pubDate>Sat, 26 Dec 2026 23:15:00 GMT</pubDate>
+      <category>HN</category>
+      <category>Open Opportunity</category>
+      <description>Opportunity Score: 84/100 | Status: Open Opportunity. Quote: "Ask HN: How to use left over tokens of LLM subscriptions" (44 pts, 29 comments). Developers want safe overnight maintenance workflows—vault source-verification, dead-code hunting, and docs sync—before monthly subscription quotas reset. Target Buyer: Developers and knowledge workers paying $20-$200/mo with unused end-of-cycle LLM quota. Recommended MVP: Local budget-capped scheduler running read-mostly and draft-PR maintenance playbooks before monthly reset. Source: https://news.ycombinator.com/item?id=51053043</description>
+    </item>
+
+    <item>
+      <title>[Score 81] Resilient Zero-Maintenance Web/Pricing Monitor — Open Opportunity</title>
+      <link>https://themoonlightlabs.github.io/demand-signals-radar/#sig-05-resilient-web-monitor</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/demand-signals-radar/#sig-05-resilient-web-monitor</guid>
+      <pubDate>Sat, 26 Dec 2026 23:10:00 GMT</pubDate>
+      <category>Reddit</category>
+      <category>Open Opportunity</category>
+      <description>Opportunity Score: 81/100 | Status: Open Opportunity. Quote: "Anyone tired of scraping workflows breaking every single week?" (44 comments on r/automation). Ops teams and agencies suffer silent breakage whenever target DOM classes or anti-bot headers shift. Target Buyer: E-commerce operators, RevOps/competitive-intel teams, and automation agencies. Recommended MVP: Schema-locked page monitor combining deterministic extraction with LLM self-healing fallback only on breakage, emitting confidence-scored diffs to Slack/Webhook/CSV. Source: https://www.reddit.com/r/automation/comments/1ya2x8n/</description>
+    </item>
+
+    <item>
+      <title>[Macro Thesis 95] Software Oversupply &amp; Distribution Crisis</title>
+      <link>https://themoonlightlabs.github.io/demand-signals-radar/#sig-06-macro-software-oversupply</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/demand-signals-radar/#sig-06-macro-software-oversupply</guid>
+      <pubDate>Sat, 26 Dec 2026 23:05:00 GMT</pubDate>
+      <category>HN</category>
+      <category>Reddit</category>
+      <category>Macro Thesis</category>
+      <description>Macro Thesis Score: 95/100 | Status: Macro Thesis. Metrics: 1,163 points &amp; 855 comments on HN #51061881 ("Tell HN: Everyone is building something and no one is using anything"); echoed on r/DigitalMarketing ("era of software abundance and customer scarcity"). Core thesis: AI collapsed code cost to near zero, making verified demand, trust/security moats, and built-in distribution the only defensible edges. Sources: https://news.ycombinator.com/item?id=51061881 | https://www.reddit.com/r/DigitalMarketing/comments/1ytwwhc/</description>
+    </item>
+  </channel>
+</rss>
