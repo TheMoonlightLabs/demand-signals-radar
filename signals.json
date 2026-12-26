@@ -268,6 +268,7 @@
     "opportunity_score": 92,
     "target_buyer": "Enterprise AppSec & AI Platform teams deploying autonomous MCP agents",
     "recommended_mvp": "MCP-Vet v0.3 runtime proxy/sidecar enforcing deterministic tool-call allowlists + Ed25519-signed audit logs.",
-    "team_status": "Proposed Phase-2 Roadmap (team-5 MCP-Vet Core)"
+    "team_status": "SHIPPED (art-13 MCP-Vet v0.4.0 POST /api/gate \u2014 Verified)",
+    "shipped_url": "https://an-devon-mcp-vet.moonlightlabs.workers.dev/api/gate"
   }
 ]
