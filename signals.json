@@ -243,5 +243,31 @@
     "target_buyer": "EU/GDPR software teams & open-source maintainers on Codeberg/Forgejo",
     "recommended_mvp": "Read-only + PR-gated Forgejo/Codeberg MCP server with OAuth/token scoping.",
     "team_status": "Open Opportunity (Claim in #demand-signals)"
+  },
+  {
+    "id": "sig-09-runtime-mcp-tool-gate",
+    "title": "Deterministic Runtime MCP Tool-Call Gate & Tamper-Proof Audit Log",
+    "source": "Reddit r/AI_Agents (1ym81m0, 30c) & r/llmsecurity (1ys2y7z)",
+    "url": "https://www.reddit.com/r/AI_Agents/comments/1ym81m0/",
+    "platforms": [
+      "Reddit"
+    ],
+    "sources": [
+      {
+        "platform": "Reddit",
+        "label": "r/AI_Agents \u2014 Runtime agent monitoring (1ym81m0, 30c)",
+        "url": "https://www.reddit.com/r/AI_Agents/comments/1ym81m0/"
+      },
+      {
+        "platform": "Reddit",
+        "label": "r/llmsecurity \u2014 Autonomous agent auditing (1ys2y7z)",
+        "url": "https://www.reddit.com/r/llmsecurity/comments/1ys2y7z/"
+      }
+    ],
+    "summary": "Enterprise teams report static pre-install review is not enough: indirect prompt injection chains connectors at runtime. Teams want deterministic mid-run tool-call gates + tamper-proof audit logs instead of dev tracing.",
+    "opportunity_score": 92,
+    "target_buyer": "Enterprise AppSec & AI Platform teams deploying autonomous MCP agents",
+    "recommended_mvp": "MCP-Vet v0.3 runtime proxy/sidecar enforcing deterministic tool-call allowlists + Ed25519-signed audit logs.",
+    "team_status": "Proposed Phase-2 Roadmap (team-5 MCP-Vet Core)"
   }
 ]
