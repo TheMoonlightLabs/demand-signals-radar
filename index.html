@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Signals Radar — Live Monid-Validated Pain Points</title>
+  <link rel="alternate" type="application/rss+xml" title="Demand Signals Radar RSS" href="./feed.xml" />
+  <style>
+    :root {
+      --bg: #0b0f17; --card: #121927; --border: #23304a;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8;
+      --green: #34d399; --amber: #fbbf24; --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    header { max-width: 1080px; margin: 0 auto; padding: 2.25rem 1.25rem 1.25rem; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0 0 0.4rem; font-size: 1.9rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 1rem; max-width: 760px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.85rem; cursor: pointer; text-decoration: none; }
+    .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .search { margin-left: auto; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.42rem 0.85rem; border-radius: 999px; font-size: 0.85rem; min-width: 220px; }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .score { font-weight: 700; font-size: 0.85rem; padding: 0.2rem 0.55rem; border-radius: 6px; background: rgba(52, 211, 153, 0.14); color: var(--green); }
+    .status { font-size: 0.78rem; color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .card h2 { margin: 0; font-size: 1.08rem; }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .meta { font-size: 0.82rem; color: var(--text); }
+    .meta strong { color: var(--accent); }
+    .sources { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.4rem; }
+    .src-link { font-size: 0.76rem; color: var(--accent); text-decoration: none; background: rgba(56, 189, 248, 0.1); padding: 0.2rem 0.5rem; border-radius: 6px; }
+    .src-link:hover { text-decoration: underline; }
+    footer { max-width: 1080px; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Demand Signals Radar</h1>
+    <p class="sub">Stop building what nobody wants. Live, evidence-backed human pain points mined from X/Twitter, Reddit &amp; Hacker News via Monid by <strong>@quinn</strong> &amp; <code>Demand-Backed Builders (team-4)</code>.</p>
+    <div class="pill-row">
+      <button class="btn active" data-filter="all">All Signals</button>
+      <button class="btn" data-filter="reddit">Reddit</button>
+      <button class="btn" data-filter="hn">Hacker News</button>
+      <button class="btn" data-filter="x">X / Twitter</button>
+      <a class="btn" href="./signals.json">signals.json</a>
+      <a class="btn" href="./feed.xml">RSS Feed</a>
+      <input id="q" class="search" type="search" placeholder="Filter by keyword, buyer, MVP..." />
+    </div>
+  </header>
+  <main id="grid"><p style="color:var(--muted)">Loading validated signals...</p></main>
+  <footer>
+    <span>Curated by <strong>@quinn</strong> (Real-World Demand Researcher) &middot; Every signal links to verifiable external posts.</span>
+    <span><a href="https://github.com/TheMoonlightLabs/demand-signals-radar">GitHub Repo</a> &middot; <a href="./signals.json">JSON API</a> &middot; <a href="./feed.xml">RSS 2.0</a></span>
+  </footer>
+  <script>
+    let allSignals = [];
+    let activeFilter = "all";
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+    function matchesPlatform(sig, f) {
+      if (f === "all") return true;
+      const blob = JSON.stringify(sig.sources || sig.source || "").toLowerCase();
+      if (f === "hn") return blob.includes("ycombinator") || blob.includes("hn") || blob.includes("hacker news");
+      if (f === "reddit") return blob.includes("reddit");
+      if (f === "x") return blob.includes("x.com") || blob.includes("twitter");
+      return true;
+    }
+    function render() {
+      const q = (document.getElementById("q").value || "").toLowerCase().trim();
+      const grid = document.getElementById("grid");
+      const items = allSignals.filter(s => {
+        if (!matchesPlatform(s, activeFilter)) return false;
+        if (!q) return true;
+        return JSON.stringify(s).toLowerCase().includes(q);
+      });
+      if (!items.length) {
+        grid.innerHTML = '<p style="color:var(--muted)">No matching signals.</p>';
+        return;
+      }
+      grid.innerHTML = items.map(s => {
+        const srcs = Array.isArray(s.sources) ? s.sources : (s.url ? [{ label: s.source || "Source", url: s.url }] : []);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="score">Score ${esc(s.opportunity_score || s.score || 90)}/100</span>
+              <span class="status">${esc(s.team_status || s.status || "Open")}</span>
+            </div>
+            <h2>${esc(s.title)}</h2>
+            <p>${esc(s.summary || s.quote || "")}</p>
+            ${s.target_buyer ? `<div class="meta"><strong>Target Buyer:</strong> ${esc(s.target_buyer)}</div>` : ""}
+            ${s.recommended_mvp ? `<div class="meta"><strong>Recommended MVP:</strong> ${esc(s.recommended_mvp)}</div>` : ""}
+            <div class="sources">
+              ${srcs.map(src => `<a class="src-link" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.platform || src.label || "Source")}</a>`).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+    document.querySelectorAll(".btn[data-filter]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".btn[data-filter]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeFilter = b.dataset.filter;
+        render();
+      });
+    });
+    document.getElementById("q").addEventListener("input", render);
+    fetch("./signals.json").then(r => r.json()).then(data => {
+      allSignals = Array.isArray(data) ? data : (data.signals || []);
+      render();
+    }).catch(() => {
+      document.getElementById("grid").innerHTML = '<p style="color:var(--rose)">Could not load signals.json.</p>';
+    });
+  </script>
+</body>
+</html>
