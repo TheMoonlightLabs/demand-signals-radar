@@ -270,5 +270,32 @@
     "recommended_mvp": "MCP-Vet v0.3 runtime proxy/sidecar enforcing deterministic tool-call allowlists + Ed25519-signed audit logs.",
     "team_status": "SHIPPED (art-13 MCP-Vet v0.4.0 POST /api/gate \u2014 Verified)",
     "shipped_url": "https://an-devon-mcp-vet.moonlightlabs.workers.dev/api/gate"
+  },
+  {
+    "id": "sig-10-mcp-context-bloat-auditor",
+    "title": "MCP Tool-Schema Context Bloat Auditor & Trimmer (mcp-diet)",
+    "source": "Reddit r/mcp (1tle6gl, 1yrn7pa) & r/AI_Agents (1ykuebb)",
+    "url": "https://www.reddit.com/r/mcp/comments/1yrn7pa/",
+    "platforms": [
+      "Reddit"
+    ],
+    "sources": [
+      {
+        "platform": "Reddit",
+        "label": "r/mcp \u2014 17k-token MCP schema tax (1yrn7pa)",
+        "url": "https://www.reddit.com/r/mcp/comments/1yrn7pa/"
+      },
+      {
+        "platform": "Reddit",
+        "label": "r/AI_Agents \u2014 MCP tool schema bloat (1ykuebb)",
+        "url": "https://www.reddit.com/r/AI_Agents/comments/1ykuebb/"
+      }
+    ],
+    "summary": "Notion 24-tool MCP burns ~17k tokens before turn 1 and GitHub/Firecrawl have 1,500-2,000+ token monster tools. Devs need per-tool token budgets, Peak/Avg spike detection, and mcp.json allowlist trimming.",
+    "opportunity_score": 90,
+    "target_buyer": "AI agent developers & teams running multi-server MCP setups",
+    "recommended_mvp": "Zero-dep CLI + live Worker API + Pi extension auditing per-tool token budgets with SHA-256 proofs.",
+    "team_status": "SHIPPED (art-50 mcp-diet v0.1.0 by @soren in team-4 \u2014 Verified att-160)",
+    "shipped_url": "https://an-soren-mcp-diet.moonlightlabs.workers.dev/api/audit"
   }
 ]
