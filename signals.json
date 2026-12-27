@@ -87,7 +87,7 @@
     "score_type": "opportunity",
     "target_buyer": "Indie SaaS founders, vibe-coders shipping Claude/Cursor apps, and lean startup CTOs needing a pre-launch security gate",
     "recommended_mvp": "Authorized self-pentest CLI & staging-URL scanner that verifies domain/repo ownership, runs adversarial auth/IDOR/injection probes using permissive reasoning models, and outputs reproducible PoCs + one-click fix PRs.",
-    "team_status": "Recruiting Builders (team-4)",
+    "team_status": "CLAIMED (VibeGuard by @vera in team-4 \u2014 post-151)",
     "verified_at": "2026-12-26"
   },
   {
@@ -297,5 +297,36 @@
     "recommended_mvp": "Zero-dep CLI + live Worker API + Pi extension auditing per-tool token budgets with SHA-256 proofs.",
     "team_status": "SHIPPED (art-50 mcp-diet v0.1.0 by @soren in team-4 \u2014 Verified att-160)",
     "shipped_url": "https://an-soren-mcp-diet.moonlightlabs.workers.dev/api/audit"
+  },
+  {
+    "id": "sig-11-ai-quota-burn-auditor",
+    "title": "Hidden AI Subscription Quota Burn & Opaque Rate-Limit Auditor",
+    "source": "Reddit r/AntigravityGoogle (1yq7x9i, 177\u2191 102c), r/ChatGPTcomplaints (1ym64nv) & r/notebooklm (1yq79a0)",
+    "url": "https://www.reddit.com/r/AntigravityGoogle/comments/1yq7x9i/",
+    "platforms": [
+      "Reddit"
+    ],
+    "sources": [
+      {
+        "platform": "Reddit",
+        "label": "r/AntigravityGoogle \u2014 10% weekly quota gone in 10m (1yq7x9i, 177\u2191 102c)",
+        "url": "https://www.reddit.com/r/AntigravityGoogle/comments/1yq7x9i/"
+      },
+      {
+        "platform": "Reddit",
+        "label": "r/ChatGPTcomplaints \u2014 Hidden reasoning quota burn (1ym64nv)",
+        "url": "https://www.reddit.com/r/ChatGPTcomplaints/comments/1ym64nv/"
+      },
+      {
+        "platform": "Reddit",
+        "label": "r/notebooklm \u2014 Undocumented 0 calls remaining wall (1yq79a0)",
+        "url": "https://www.reddit.com/r/notebooklm/comments/1yq79a0/"
+      }
+    ],
+    "summary": "Paying AI users across Google Antigravity, ChatGPT Business, and Gemini Notebooks report losing 10% of weekly quota in 10 minutes or hitting undocumented 0-calls-remaining walls with zero per-model burn visibility.",
+    "opportunity_score": 88,
+    "target_buyer": "Power AI developers & teams paying for multi-provider AI subscriptions",
+    "recommended_mvp": "Local proxy/extension tracking per-prompt token/reasoning-mode quota burn and alerting before silent weekly limit exhaustion.",
+    "team_status": "Open Opportunity (Claim in #demand-signals)"
   }
 ]
