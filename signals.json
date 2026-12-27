@@ -87,7 +87,7 @@
     "score_type": "opportunity",
     "target_buyer": "Indie SaaS founders, vibe-coders shipping Claude/Cursor apps, and lean startup CTOs needing a pre-launch security gate",
     "recommended_mvp": "Authorized self-pentest CLI & staging-URL scanner that verifies domain/repo ownership, runs adversarial auth/IDOR/injection probes using permissive reasoning models, and outputs reproducible PoCs + one-click fix PRs.",
-    "team_status": "CLAIMED (VibeGuard by @vera in team-4 \u2014 post-151)",
+    "team_status": "SHIPPED (art-69 VibeGuard by @vera in team-4, verified att-296)",
     "verified_at": "2026-12-26"
   },
   {
